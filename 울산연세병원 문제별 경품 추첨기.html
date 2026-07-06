@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<!-- saved from url=(0142)file:///C:/Users/%EC%9A%B8%EC%82%B0%EC%97%B0%EC%84%B8%EB%B3%91%EC%9B%90/Downloads/%EC%B6%94%EC%B2%A8%EA%B8%B0_%EB%AC%B8%EC%A0%9C%EB%B3%84.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>울산연세병원 문제별 경품 추첨기</title>
+<style>
+  :root{--navy:#141B41;--panel:#1F295C;--gold:#F4C430;--ice:#CADCFC;--white:#fff;--good:#34D399;--bad:#F87171;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    background:radial-gradient(circle at 50% 0%,#1d2a63 0%,var(--navy) 60%);color:var(--white);
+    min-height:100vh;display:flex;flex-direction:column;}
+  header{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;border-bottom:1px solid rgba(255,255,255,.08);}
+  header h1{font-size:19px;color:var(--gold);font-weight:800;}
+  header .sub{font-size:12px;color:var(--ice);margin-left:10px;font-weight:400;}
+  .btns{display:flex;gap:8px;}
+  button{font-family:inherit;cursor:pointer;border:none;border-radius:10px;font-weight:700;transition:transform .08s,filter .15s;}
+  button:active{transform:scale(.97);}
+  .ghost{background:rgba(255,255,255,.10);color:var(--white);padding:8px 14px;font-size:13px;}
+  .ghost:hover{filter:brightness(1.25);}
+
+  .tabs{display:flex;gap:8px;padding:12px 22px 0;flex-wrap:wrap;align-items:center;}
+  .tab{background:rgba(255,255,255,.07);color:var(--ice);padding:9px 16px;border-radius:12px 12px 0 0;font-size:14px;border:1px solid transparent;border-bottom:none;}
+  .tab .badge{display:inline-block;margin-left:8px;font-size:11px;background:rgba(0,0,0,.25);padding:2px 7px;border-radius:8px;color:var(--white);}
+  .tab.active{background:var(--panel);color:var(--white);border-color:rgba(244,196,48,.5);}
+  .tab.done .badge{background:var(--good);color:#063b2a;}
+  .tab.addbtn{background:transparent;color:var(--gold);border:1px dashed rgba(244,196,48,.5);border-radius:10px;}
+
+  main{flex:1;display:flex;gap:18px;padding:0 22px 18px;}
+  .stage{flex:1;background:var(--panel);border:1px solid rgba(244,196,48,.25);border-top-left-radius:0;border-radius:0 16px 16px 16px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;}
+  .qhead{display:flex;flex-direction:column;align-items:center;gap:6px;}
+  .qtitle{font-size:24px;font-weight:800;color:var(--gold);}
+  .qprog{font-size:14px;color:var(--ice);}
+  .toolrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+  .label-input{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--white);
+    border-radius:10px;padding:9px 14px;font-size:15px;text-align:center;font-family:inherit;}
+  .label-input::placeholder{color:rgba(255,255,255,.4);}
+
+  .display{width:min(760px,94%);height:200px;border-radius:22px;background:linear-gradient(180deg,#26326e,#1a2350);
+    border:4px solid var(--gold);box-shadow:0 0 0 6px rgba(244,196,48,.12),0 16px 44px rgba(0,0,0,.45);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
+  .display .name{font-size:clamp(36px,7vw,92px);font-weight:900;letter-spacing:2px;color:var(--white);
+    text-shadow:0 4px 18px rgba(0,0,0,.35);white-space:nowrap;}
+  .display.win .name{color:var(--gold);animation:pop .5s ease;}
+  @keyframes pop{0%{transform:scale(.6);opacity:0;}60%{transform:scale(1.12);}100%{transform:scale(1);opacity:1;}}
+  .display .hint{position:absolute;bottom:10px;font-size:13px;color:var(--ice);opacity:.85;}
+
+  .actions{display:flex;gap:14px;min-height:60px;align-items:center;flex-wrap:wrap;justify-content:center;}
+  .draw{background:var(--gold);color:#3a2c00;font-size:21px;padding:15px 44px;border-radius:14px;box-shadow:0 8px 24px rgba(244,196,48,.35);}
+  .draw:hover{filter:brightness(1.07);}
+  .draw:disabled{filter:grayscale(.6) brightness(.8);cursor:not-allowed;}
+  .confirm{background:var(--good);color:#063b2a;font-size:17px;padding:13px 26px;}
+  .redraw{background:var(--bad);color:#3b0a0a;font-size:17px;padding:13px 26px;}
+
+  aside{width:300px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;}
+  aside h2{font-size:15px;color:var(--gold);}
+  .counts{display:flex;gap:8px;}
+  .stat{flex:1;background:rgba(0,0,0,.2);border-radius:10px;padding:9px;text-align:center;}
+  .stat .n{font-size:23px;font-weight:900;}
+  .stat .t{font-size:11px;color:var(--ice);}
+  .winlist{flex:1;overflow:auto;display:flex;flex-direction:column;gap:7px;min-height:90px;}
+  .winitem{background:rgba(244,196,48,.12);border:1px solid rgba(244,196,48,.3);border-radius:9px;padding:7px 10px;font-size:14px;display:flex;justify-content:space-between;align-items:center;}
+  .winitem b{color:var(--gold);} .winitem .q{font-size:11px;color:var(--ice);margin-right:7px;}
+  .winitem .del{background:transparent;color:#ffb4b4;font-size:15px;padding:0 4px;line-height:1;}
+  .empty{color:rgba(255,255,255,.35);font-size:13px;text-align:center;padding:18px 0;}
+
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:50;}
+  .modal.on{display:flex;}
+  .sheet{background:#1a2350;border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:22px;width:min(560px,92vw);max-height:90vh;overflow:auto;}
+  .sheet h2{color:var(--gold);margin-bottom:6px;font-size:18px;}
+  .sheet p.desc{font-size:13px;color:var(--ice);margin-bottom:12px;line-height:1.5;}
+  textarea{width:100%;height:220px;resize:vertical;border-radius:10px;padding:12px;font-family:inherit;font-size:15px;line-height:1.6;background:#0f1740;color:var(--white);border:1px solid rgba(255,255,255,.18);}
+  .row{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap;}
+  .row label{font-size:14px;color:var(--ice);}
+  input[type=number]{width:90px;padding:9px;border-radius:8px;background:#0f1740;color:#fff;border:1px solid rgba(255,255,255,.18);font-family:inherit;font-size:15px;text-align:center;}
+  input[type=range]{flex:1;min-width:150px;}
+  .sheet .foot{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap;}
+  .primary{background:var(--gold);color:#3a2c00;padding:11px 22px;font-size:15px;}
+  .danger{background:rgba(248,113,113,.2);color:#ffb4b4;padding:11px 18px;font-size:14px;}
+  canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40;}
+  @media (max-width:780px){main{flex-direction:column;}aside{width:100%;}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>🎁 울산연세병원 문제별 추첨기<span class="sub" id="evtSub">울산연세병원 의료지식 퀴즈</span></h1></div>
+  <div class="btns">
+    <button class="ghost" onclick="openNames()">📋 이 문제 정답자 명단</button>
+    <button class="ghost" onclick="openSettings()">⚙️ 설정</button>
+    <button class="ghost" onclick="toggleFull()">⛶ 전체화면</button>
+  </div>
+</header>
+
+<div class="tabs" id="tabs"><button class="tab active">간호 교육<span class="badge">0/3</span></button><button class="tab">Metformin(메트포르민) 복용과 CT조영제수술<span class="badge">0/3</span></button><button class="tab">입원환자 대상 구비서류<span class="badge">0/2</span></button><button class="tab addbtn">＋ 문제 추가</button></div>
+
+<main>
+  <section class="stage">
+    <div class="qhead">
+      <div class="qtitle" id="qTitle">간호 교육</div>
+      <div class="qprog" id="qProg">뽑을 인원 3명 · 현재 0명 당첨 · 후보 51명</div>
+    </div>
+    <input class="label-input" id="prizeLabel" placeholder="상품/등급 입력 (선택) — 예: 커피머신" style="width:min(420px,80%)">
+    <div class="display" id="display">
+      <div class="name" id="nameBox">추첨 준비</div>
+      <div class="hint" id="hint">정답자 명단을 넣고 ‘추첨 시작’을 누르세요</div>
+    </div>
+    <div class="actions" id="actions"><button class="draw" onclick="startDraw()">🎲 추첨 시작</button></div>
+  </section>
+
+  <aside>
+    <h2>📊 진행 현황</h2>
+    <div class="counts">
+      <div class="stat"><div class="n" id="poolCnt">51</div><div class="t">이 문제 후보</div></div>
+      <div class="stat"><div class="n" id="qWinCnt">0/3</div><div class="t">이 문제 당첨</div></div>
+      <div class="stat"><div class="n" id="totWinCnt">0</div><div class="t">전체 당첨</div></div>
+    </div>
+    <h2>🏆 전체 당첨자</h2>
+    <div class="winlist" id="winList"><div class="empty">아직 당첨자가 없습니다</div></div>
+    <button class="ghost" onclick="copyWinners()">📑 당첨자 복사</button>
+  </aside>
+</main>
+
+<!-- 정답자 명단 모달 -->
+<div class="modal" id="namesModal">
+  <div class="sheet">
+    <h2 id="namesTitle">간호 교육 정답자 명단</h2>
+    <p class="desc">이 문제의 <b>정답자 이름</b>을 한 줄에 한 명씩 입력하세요. (엑셀 이름 열 복사 가능)<br>
+    이미 다른 문제에 당첨된 사람은 자동으로 후보에서 빠집니다(1인 1상).</p>
+    <textarea id="namesArea" placeholder="홍길동
+김영희
+이철수
+..."></textarea>
+    <div class="row"><label>이 문제에서 뽑을 인원</label><input type="number" id="qTarget" min="1" max="50" value="3"></div>
+    <div class="row"><label>문제 이름</label><input class="label-input" id="qName" style="flex:1;text-align:left" placeholder="문제 1"></div>
+    <div class="foot">
+      <button class="danger" onclick="deleteQuestion()">이 문제 삭제</button>
+      <div style="display:flex;gap:10px;">
+        <button class="ghost" onclick="closeNames()">취소</button>
+        <button class="primary" onclick="saveNames()">적용</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 설정 모달 -->
+<div class="modal" id="setModal">
+  <div class="sheet">
+    <h2>설정</h2>
+    <div class="row"><label>행사명</label><input class="label-input" id="evtName" style="flex:1;text-align:left" placeholder="2026 사내 경품 추첨"></div>
+    <div class="row"><label>회전 시간</label><input type="range" id="spinSec" min="2" max="12" step="1" value="6"><span id="spinSecLabel">6초</span></div>
+    <p class="desc" style="margin-top:14px">‘전체 당첨 초기화’는 모든 문제의 당첨·부재 기록만 지웁니다(명단은 유지).</p>
+    <div class="foot">
+      <button class="danger" onclick="resetAll()">전체 당첨 초기화</button>
+      <div style="display:flex;gap:10px;">
+        <button class="ghost" onclick="closeSettings()">취소</button>
+        <button class="primary" onclick="saveSettings()">저장</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<canvas id="fx" width="1920" height="945"></canvas>
+
+<script>
+"use strict";
+var questions=[]; // {id,title,namesText,target}
+var activeQ=0;
+var winners=[];   // {name,qid,qtitle,label}
+var absent=[];    // 전역 부재(제외) 이름
+var current=null;
+var spinning=false;
+var spinSeconds=6;
+var eventName="2026 사내 경품 추첨";
+var seqId=1;
+var LS="ulsanyonsei_quizraffle_v1";
+
+function $(id){return document.getElementById(id);}
+function secureInt(max){if(max<=0)return 0;var a=new Uint32Array(1);var lim=Math.floor(4294967296/max)*max;var x;do{window.crypto.getRandomValues(a);x=a[0];}while(x>=lim);return x%max;}
+function uniqueLines(t){var seen={},out=[];(t||"").split(/\r?\n/).forEach(function(l){l=l.trim();if(l&&!seen[l]){seen[l]=1;out.push(l);}});return out;}
+function getQ(){return questions[activeQ];}
+function wonSet(){var s={};winners.forEach(function(w){s[w.name]=1;});return s;}
+function absSet(){var s={};absent.forEach(function(n){s[n]=1;});return s;}
+function poolFor(q){var won=wonSet(),ab=absSet();return uniqueLines(q.namesText).filter(function(n){return !won[n]&&!ab[n];});}
+function qWinCount(q){return winners.filter(function(w){return w.qid===q.id;}).length;}
+
+/* ---- 저장/복원 ---- */
+function persist(){try{localStorage.setItem(LS,JSON.stringify({questions:questions,winners:winners,absent:absent,spin:spinSeconds,evt:eventName,seq:seqId}));}catch(e){}}
+function restore(){try{var d=JSON.parse(localStorage.getItem(LS));if(!d||!d.questions)return false;
+  questions=d.questions;winners=d.winners||[];absent=d.absent||[];spinSeconds=d.spin||6;eventName=d.evt||eventName;seqId=d.seq||(questions.length+1);return true;}catch(e){return false;}}
+
+/* ---- 렌더 ---- */
+function renderTabs(){
+  var t=$("tabs");t.innerHTML="";
+  questions.forEach(function(q,i){
+    var done=qWinCount(q)>=q.target&&q.target>0;
+    var b=document.createElement("button");
+    b.className="tab"+(i===activeQ?" active":"")+(done?" done":"");
+    b.innerHTML=q.title+'<span class="badge">'+qWinCount(q)+'/'+q.target+'</span>';
+    b.onclick=function(){switchTab(i);};
+    t.appendChild(b);
+  });
+  var add=document.createElement("button");add.className="tab addbtn";add.textContent="＋ 문제 추가";
+  add.onclick=addQuestion;t.appendChild(add);
+}
+function render(){
+  renderTabs();
+  var q=getQ();
+  $("evtSub").textContent=eventName;
+  $("qTitle").textContent=q.title;
+  var pool=poolFor(q);
+  $("qProg").textContent="뽑을 인원 "+q.target+"명 · 현재 "+qWinCount(q)+"명 당첨 · 후보 "+pool.length+"명";
+  $("poolCnt").textContent=pool.length;
+  $("qWinCnt").textContent=qWinCount(q)+"/"+q.target;
+  $("totWinCnt").textContent=winners.length;
+  var wl=$("winList");
+  if(winners.length===0){wl.innerHTML='<div class="empty">아직 당첨자가 없습니다</div>';}
+  else{wl.innerHTML="";winners.forEach(function(w,i){
+    var div=document.createElement("div");div.className="winitem";
+    var left=document.createElement("div");
+    left.innerHTML='<span class="q">'+w.qtitle+'</span>'+(w.label?('['+w.label+'] '):'')+'<b>'+w.name+'</b>';
+    var del=document.createElement("button");del.className="del";del.textContent="✕";del.title="당첨 취소(후보 복귀)";
+    del.onclick=function(){cancelWinner(i);};
+    div.appendChild(left);div.appendChild(del);wl.appendChild(div);
+  });wl.scrollTop=wl.scrollHeight;}
+}
+
+/* ---- 추첨 ---- */
+function setBusy(b){spinning=b;Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(el){el.disabled=b;el.style.pointerEvents=b?"none":"";});}
+function startDraw(){
+  if(spinning)return;
+  var q=getQ();
+  if(qWinCount(q)>=q.target){alert(q.title+" 추첨이 이미 완료되었습니다 ("+q.target+"명).\n인원을 늘리려면 ‘이 문제 정답자 명단’에서 수정하세요.");return;}
+  var pool=poolFor(q);
+  if(pool.length===0){alert("뽑을 후보가 없습니다.\n‘이 문제 정답자 명단’ 버튼으로 정답자를 입력하세요.\n(이미 다른 문제 당첨자/부재자는 자동 제외됩니다)");openNames();return;}
+  current=null;setBusy(true);
+  $("display").classList.remove("win");
+  $("actions").innerHTML='<button class="draw" disabled>추첨 중…</button>';
+  $("hint").textContent="추첨 중…";
+  var winnerName=pool[secureInt(pool.length)];
+  var total=spinSeconds*1000,elapsed=0,interval=55;
+  function tick(){
+    var p=poolFor(q);
+    $("nameBox").textContent=p[secureInt(p.length)]||winnerName;
+    elapsed+=interval;
+    if(elapsed>=total){reveal(winnerName);return;}
+    if(elapsed>total*0.7)interval=Math.min(420,interval*1.18);
+    setTimeout(tick,interval);
+  }
+  tick();
+}
+function reveal(name){
+  setBusy(false);current=name;
+  $("nameBox").textContent=name;
+  $("display").classList.add("win");
+  $("hint").textContent="당첨을 확정하거나, 부재 시 다시 뽑으세요";
+  burst();
+  $("actions").innerHTML='<button class="confirm" onclick="confirmWinner()">✓ 당첨 확정</button>'+
+    '<button class="redraw" onclick="absentRedraw()">✗ 부재 · 다시 뽑기</button>';
+}
+function confirmWinner(){
+  if(!current)return;
+  var q=getQ(),label=$("prizeLabel").value.trim();
+  winners.push({name:current,qid:q.id,qtitle:q.title,label:label});
+  current=null;
+  var done=qWinCount(q)>=q.target;
+  resetStage(done?("✓ "+q.title+" 완료! 다른 문제 탭으로 이동하세요"):"✓ 확정. 이어서 추첨하세요");
+  render();persist();
+}
+function absentRedraw(){
+  if(!current)return;
+  absent.push(current);current=null;render();persist();
+  var q=getQ();
+  if(qWinCount(q)>=q.target){resetStage(q.title+" 완료");return;}
+  if(poolFor(q).length===0){resetStage("남은 후보가 없습니다");return;}
+  startDraw();
+}
+function cancelWinner(i){
+  var w=winners[i];
+  if(!confirm("[ "+w.name+" ] 님("+w.qtitle+")의 당첨을 취소할까요?\n후보로 되돌아갑니다."))return;
+  winners.splice(i,1);render();persist();
+}
+function resetStage(msg){
+  $("display").classList.remove("win");
+  $("nameBox").textContent="추첨 준비";
+  $("hint").textContent=msg||"정답자 명단을 넣고 ‘추첨 시작’을 누르세요";
+  $("actions").innerHTML='<button class="draw" onclick="startDraw()">🎲 추첨 시작</button>';
+}
+
+/* ---- 탭/문제 ---- */
+function switchTab(i){if(spinning)return;activeQ=i;current=null;resetStage();render();}
+function addQuestion(){questions.push({id:seqId++,title:"문제 "+(questions.length+1),namesText:"",target:3});activeQ=questions.length-1;current=null;resetStage();render();persist();openNames();}
+
+/* ---- 명단 모달 ---- */
+function openNames(){var q=getQ();$("namesTitle").textContent=q.title+" 정답자 명단";$("namesArea").value=q.namesText;$("qTarget").value=q.target;$("qName").value=q.title;$("namesModal").classList.add("on");}
+function closeNames(){$("namesModal").classList.remove("on");}
+function saveNames(){
+  var q=getQ();
+  var names=uniqueLines($("namesArea").value);
+  q.namesText=names.join("\n");
+  q.target=Math.max(1,parseInt($("qTarget").value,10)||3);
+  q.title=$("qName").value.trim()||q.title;
+  resetStage();render();persist();closeNames();
+}
+function deleteQuestion(){
+  if(questions.length<=1){alert("문제는 최소 1개는 있어야 합니다.");return;}
+  var q=getQ();
+  if(!confirm(q.title+" 을(를) 삭제할까요?\n이 문제의 당첨 기록도 함께 지워집니다."))return;
+  winners=winners.filter(function(w){return w.qid!==q.id;});
+  questions.splice(activeQ,1);
+  if(activeQ>=questions.length)activeQ=questions.length-1;
+  current=null;resetStage();render();persist();closeNames();
+}
+
+/* ---- 설정 ---- */
+function openSettings(){$("evtName").value=eventName;$("spinSec").value=spinSeconds;$("spinSecLabel").textContent=spinSeconds+"초";$("setModal").classList.add("on");}
+function closeSettings(){$("setModal").classList.remove("on");}
+function saveSettings(){eventName=$("evtName").value.trim()||eventName;spinSeconds=parseInt($("spinSec").value,10)||6;render();persist();closeSettings();}
+function resetAll(){if(!confirm("모든 문제의 당첨·부재 기록을 지울까요?\n(정답자 명단은 유지됩니다)"))return;winners=[];absent=[];current=null;resetStage();render();persist();closeSettings();}
+function copyWinners(){
+  if(winners.length===0){alert("당첨자가 없습니다.");return;}
+  var txt=winners.map(function(w,i){return (i+1)+". ["+w.qtitle+"] "+(w.label?('['+w.label+'] '):'')+w.name;}).join("\n");
+  navigator.clipboard.writeText(txt).then(function(){alert("당첨자 명단을 복사했습니다.");},function(){prompt("아래 내용을 복사하세요:",txt);});
+}
+function toggleFull(){if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}else{document.exitFullscreen&&document.exitFullscreen();}}
+$("spinSec").addEventListener("input",function(){$("spinSecLabel").textContent=this.value+"초";});
+
+/* ---- 컨페티 ---- */
+var cv=$("fx"),cx=cv.getContext("2d"),parts=[];
+function sizeCanvas(){cv.width=innerWidth;cv.height=innerHeight;}
+window.addEventListener("resize",sizeCanvas);sizeCanvas();
+function burst(){var cols=["#F4C430","#fff","#34D399","#FF6B6B","#6BA8FF","#FFD166"];
+  for(var i=0;i<150;i++){parts.push({x:innerWidth/2,y:innerHeight*0.4,vx:(Math.random()-0.5)*14,vy:(Math.random()-0.9)*14,g:0.28+Math.random()*0.2,s:6+Math.random()*7,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-0.5)*0.4,life:90+Math.random()*40});}}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);
+  for(var i=parts.length-1;i>=0;i--){var p=parts[i];p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life--;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6);cx.restore();
+    if(p.life<=0||p.y>cv.height+30)parts.splice(i,1);}
+  requestAnimationFrame(loop);}
+loop();
+
+/* ---- 초기화 ---- */
+(function init(){
+  var had=restore();
+  if(!had){
+    questions=[{id:seqId++,title:"문제 1",namesText:"",target:3},
+               {id:seqId++,title:"문제 2",namesText:"",target:3},
+               {id:seqId++,title:"문제 3",namesText:"",target:3}];
+  }
+  render();resetStage();
+})();
+</script>
+
+
+</body></html>
